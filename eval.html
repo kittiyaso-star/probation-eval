@@ -136,14 +136,6 @@
         </div>
       </div>
 
-      <div class="card">
-        <h2>ผู้ประเมิน</h2>
-        <div class="field">
-          <label class="field-label">ชื่อ-นามสกุลผู้ประเมิน</label>
-          <input type="text" id="evaluatorName" required placeholder="เช่น ดร.สพ.ญ.อังคณา เดิมหลิ่ม">
-        </div>
-      </div>
-
       <button type="submit" id="submitBtn">ส่งแบบประเมิน</button>
     </form>
   </div>
@@ -151,7 +143,7 @@
 
 <script>
 // TODO: แก้เป็น URL ของ Web App ที่ deploy จาก Code.gs
-const API_URL = 'https://script.google.com/macros/s/AKfycbz8HWROtIx9FoR01h0XH_NvYnQr4R7OyHrSaTXplChtX896YAOC6wBRxZ6rWupLPaNj/exec';
+const API_URL = 'https://script.google.com/macros/s/PASTE_YOUR_DEPLOYMENT_ID/exec';
 
 const VET_PERSONAL = [
   'ปฏิภาณไหวพริบ', 'ทัศนคติในการทำงาน', 'บุคลิกภาพ อัธยาศัย', 'ใฝ่รู้ใฝ่พัฒนา', 'ทักษะการสื่อสาร'
@@ -212,6 +204,10 @@ async function api(action, payload) {
   const json = await res.json();
   if (!json.ok) throw new Error(json.error || 'เกิดข้อผิดพลาด');
   return json.data;
+}
+
+function escapeHtmlLocal(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
 function renderBandItem(container, item, idx, prefix) {
@@ -309,18 +305,29 @@ function collectItems(prefix, items) {
 }
 
 async function init() {
-  const id = qs('id');
+  const token = qs('token');
   const loading = document.getElementById('loadingMsg');
-  if (!id) {
-    loading.textContent = 'ลิงก์ไม่ถูกต้อง (ไม่พบรหัสรายการประเมิน)';
+  if (!token) {
+    loading.textContent = 'ลิงก์ไม่ถูกต้อง (ไม่พบรหัสผู้ประเมิน)';
     loading.classList.add('error');
     return;
   }
   try {
-    requestInfo = await api('getRequest', { id });
+    requestInfo = await api('getAssignment', { token });
   } catch (err) {
     loading.textContent = err.message;
     loading.classList.add('error');
+    return;
+  }
+  if (requestInfo.evaluatorStatus === 'done') {
+    loading.style.display = 'none';
+    document.getElementById('formArea').style.display = 'block';
+    document.getElementById('formArea').innerHTML = `
+      <div class="card" style="text-align:center; padding: 40px 20px;">
+        <h2 style="margin-bottom:8px;">คุณส่งแบบประเมินนี้ไปแล้ว</h2>
+        <p style="color:var(--text-muted);">ขอบคุณที่ร่วมประเมิน ${escapeHtmlLocal(requestInfo.evaluateeName)}</p>
+      </div>
+    `;
     return;
   }
 
@@ -335,6 +342,7 @@ async function init() {
     <div><span>วันที่จ้าง</span>${info.hireDate ? new Date(info.hireDate).toLocaleDateString('th-TH') : '-'}</div>
     <div><span>ประเมินผลช่วงเวลา</span>${info.periodMonths} เดือน</div>
     <div><span>รอบการประเมิน</span>ครั้งที่ ${info.round}</div>
+    <div><span>ผู้ประเมิน</span>${escapeHtmlLocal(info.evaluatorName)}</div>
   `;
 
   const isVet = info.formType === 'vet';
@@ -361,21 +369,20 @@ async function init() {
     e.preventDefault();
     const decisionRadio = document.querySelector('input[name=decision]:checked');
     if (!decisionRadio) { alert('กรุณาเลือกสรุปความเห็นของคณะกรรมการ'); return; }
-    const evaluatorName = document.getElementById('evaluatorName').value.trim();
-    if (!evaluatorName) { alert('กรุณากรอกชื่อผู้ประเมิน'); return; }
 
     const decision = decisionRadio.value;
     const decisionLabels = { pass: 'สมควรให้ปฏิบัติงานต่อไป', improve: 'ควรแก้ไขปรับปรุง', fail: 'ไม่สมควรให้ปฏิบัติงานต่อไป' };
 
     const payload = {
-      id: info.id,
+      token: info.token,
+      requestId: info.id,
       evaluateeName: info.evaluateeName,
       position: info.position,
       department: info.department,
       formType: info.formType,
       periodMonths: info.periodMonths,
       round: info.round,
-      evaluatorName,
+      evaluatorName: info.evaluatorName,
       personalItems: collectItems('personal', personalItems),
       personalTotal: sumInputs('personal'),
       secondItems: collectItems('second', secondItems),

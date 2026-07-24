@@ -22,7 +22,7 @@
     font-family: "Segoe UI", "Sarabun", sans-serif;
     background: var(--bg); color: var(--text); margin: 0; padding: 24px 16px 60px;
   }
-  .wrap { max-width: 1080px; margin: 0 auto; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
   header { margin-bottom: 24px; }
   h1 { font-size: 22px; margin: 0 0 4px; }
   .sub { color: var(--text-muted); font-size: 14px; }
@@ -51,13 +51,21 @@
   .badge.pass { background: #eaf3de; color: var(--good); }
   .badge.improve { background: #faeeda; color: var(--warn); }
   .badge.fail { background: #fcebeb; color: var(--danger); }
+  .badge.mixed { background: #e6f1fb; color: #0c447c; }
+  .badge.waiting { background: #f1efe8; color: var(--text-muted); }
   .score-cell { font-weight: 500; }
   .detail-row td { background: #fbfaf7; }
-  .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-size: 13px; }
-  .detail-grid h4 { margin: 0 0 6px; font-size: 13px; color: var(--text-muted); }
-  .detail-grid ul { margin: 0; padding-left: 18px; }
-  .detail-grid li { margin-bottom: 3px; }
+  .evaluator-block { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; background: #fff; }
+  .evaluator-block h4 { margin: 0 0 6px; font-size: 13px; }
+  .evaluator-block ul { margin: 4px 0; padding-left: 18px; font-size: 12px; }
+  .evaluator-block .meta { font-size: 12px; color: var(--text-muted); }
   .empty { color: var(--text-muted); font-size: 14px; padding: 30px 0; text-align: center; }
+  .print-btn { margin-top: 8px; }
+  @media print {
+    nav, .filters, .print-btn, .stats { display: none !important; }
+    body { padding: 0; background: #fff; }
+    .card { border: none; padding: 0; }
+  }
 </style>
 </head>
 <body>
@@ -81,11 +89,11 @@
         <option value="vet">สัตวแพทย์</option>
         <option value="staff">บุคลากรทั่วไป</option>
       </select>
-      <select id="filterDecision">
-        <option value="">ทุกผลสรุป</option>
-        <option value="สมควรให้ปฏิบัติงานต่อไป">ผ่าน</option>
-        <option value="ควรแก้ไขปรับปรุง">ควรปรับปรุง</option>
-        <option value="ไม่สมควรให้ปฏิบัติงานต่อไป">ไม่ผ่าน</option>
+      <select id="filterStatus">
+        <option value="">ทุกสถานะ</option>
+        <option value="pending">รอผู้ประเมิน</option>
+        <option value="partial">ประเมินบางส่วน</option>
+        <option value="done">ประเมินครบแล้ว</option>
       </select>
     </div>
     <div id="tableArea"><div class="empty">กำลังโหลด...</div></div>
@@ -94,9 +102,9 @@
 
 <script>
 // TODO: แก้เป็น URL ของ Web App ที่ deploy จาก Code.gs
-const API_URL = 'https://script.google.com/macros/s/AKfycbz8HWROtIx9FoR01h0XH_NvYnQr4R7OyHrSaTXplChtX896YAOC6wBRxZ6rWupLPaNj/exec';
+const API_URL = 'https://script.google.com/macros/s/PASTE_YOUR_DEPLOYMENT_ID/exec';
 
-let allEvals = [];
+let allRows = [];
 
 async function api(action, payload) {
   const res = await fetch(API_URL, {
@@ -109,84 +117,85 @@ async function api(action, payload) {
   return json.data;
 }
 
-function decisionClass(decision) {
-  if (decision === 'สมควรให้ปฏิบัติงานต่อไป') return 'pass';
-  if (decision === 'ไม่สมควรให้ปฏิบัติงานต่อไป') return 'fail';
-  return 'improve';
-}
-function decisionLabel(decision) {
-  if (decision === 'สมควรให้ปฏิบัติงานต่อไป') return 'ผ่าน';
-  if (decision === 'ไม่สมควรให้ปฏิบัติงานต่อไป') return 'ไม่ผ่าน';
-  return 'ควรปรับปรุง';
-}
-
 function escapeHtml(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
+// สรุปผลของแต่ละ requestId เป็น badge เดียว จากมติ/คำตอบของกรรมการทุกคน
+function overallDecisionBadge(r) {
+  if (!r.submittedCount) return { cls: 'waiting', label: `รอผู้ประเมิน (0/${r.evaluatorCount})` };
+  if (r.submittedCount < r.evaluatorCount) return { cls: 'waiting', label: `ประเมินบางส่วน (${r.submittedCount}/${r.evaluatorCount})` };
+  const uniq = [...new Set(r.decisions)];
+  if (uniq.length === 1) {
+    if (uniq[0] === 'สมควรให้ปฏิบัติงานต่อไป') return { cls: 'pass', label: 'ผ่าน (เอกฉันท์)' };
+    if (uniq[0] === 'ไม่สมควรให้ปฏิบัติงานต่อไป') return { cls: 'fail', label: 'ไม่ผ่าน (เอกฉันท์)' };
+    return { cls: 'improve', label: 'ควรปรับปรุง (เอกฉันท์)' };
+  }
+  return { cls: 'mixed', label: 'ความเห็นไม่ตรงกัน — ดูรายละเอียด' };
+}
+
 function renderStats(rows) {
   const total = rows.length;
-  const pass = rows.filter(r => r.decision === 'สมควรให้ปฏิบัติงานต่อไป').length;
-  const improve = rows.filter(r => r.decision === 'ควรแก้ไขปรับปรุง').length;
-  const fail = rows.filter(r => r.decision === 'ไม่สมควรให้ปฏิบัติงานต่อไป').length;
+  const complete = rows.filter(r => r.status === 'done').length;
+  const partial = rows.filter(r => r.status === 'partial').length;
+  const pending = rows.filter(r => r.status === 'pending').length;
   document.getElementById('stats').innerHTML = `
-    <div class="stat"><div class="num">${total}</div><div class="label">ประเมินแล้วทั้งหมด</div></div>
-    <div class="stat"><div class="num" style="color:var(--good)">${pass}</div><div class="label">ผ่าน</div></div>
-    <div class="stat"><div class="num" style="color:var(--warn)">${improve}</div><div class="label">ควรปรับปรุง</div></div>
-    <div class="stat"><div class="num" style="color:var(--danger)">${fail}</div><div class="label">ไม่ผ่าน</div></div>
+    <div class="stat"><div class="num">${total}</div><div class="label">รายการทั้งหมด</div></div>
+    <div class="stat"><div class="num" style="color:var(--good)">${complete}</div><div class="label">ประเมินครบแล้ว</div></div>
+    <div class="stat"><div class="num" style="color:#0c447c">${partial}</div><div class="label">ประเมินบางส่วน</div></div>
+    <div class="stat"><div class="num" style="color:var(--warn)">${pending}</div><div class="label">รอผู้ประเมิน</div></div>
   `;
 }
 
 function renderTable(rows) {
   const area = document.getElementById('tableArea');
-  if (!rows.length) {
-    area.innerHTML = '<div class="empty">ไม่พบข้อมูล</div>';
-    return;
-  }
+  if (!rows.length) { area.innerHTML = '<div class="empty">ไม่พบข้อมูล</div>'; return; }
   const formTypeLabel = { vet: 'สัตวแพทย์', staff: 'บุคลากรทั่วไป' };
   area.innerHTML = `<table>
     <thead><tr>
-      <th>ชื่อ</th><th>ตำแหน่ง</th><th>ประเภท</th><th>รอบ</th><th>คะแนนรวม</th><th>ระดับ</th><th>ผลสรุป</th><th>วันที่ส่ง</th>
+      <th>ชื่อ</th><th>ตำแหน่ง</th><th>ประเภท</th><th>รอบ</th><th>ผู้ประเมิน</th><th>คะแนนเฉลี่ย</th><th>ระดับ</th><th>ผลสรุป</th>
     </tr></thead>
     <tbody>
-      ${rows.map((r, i) => `
+      ${rows.map((r, i) => {
+        const badge = overallDecisionBadge(r);
+        return `
         <tr class="row" onclick="toggleDetail(${i})">
           <td>${escapeHtml(r.evaluateeName)}</td>
           <td>${escapeHtml(r.position)}</td>
           <td>${formTypeLabel[r.formType] || r.formType}</td>
           <td>ครั้งที่ ${r.round}</td>
-          <td class="score-cell">${r.totalScore} / 100</td>
-          <td>${escapeHtml(r.level)}</td>
-          <td><span class="badge ${decisionClass(r.decision)}">${decisionLabel(r.decision)}</span></td>
-          <td>${r.submittedAt ? new Date(r.submittedAt).toLocaleDateString('th-TH') : '-'}</td>
+          <td>${r.submittedCount}/${r.evaluatorCount} คน</td>
+          <td class="score-cell">${r.avgTotal != null ? r.avgTotal + ' / 100' : '-'}</td>
+          <td>${escapeHtml(r.level || '-')}</td>
+          <td><span class="badge ${badge.cls}">${badge.label}</span></td>
         </tr>
         <tr class="detail-row" id="detail-${i}" style="display:none;"><td colspan="8">${renderDetail(r)}</td></tr>
-      `).join('')}
+      `;}).join('')}
     </tbody>
   </table>`;
 }
 
 function renderDetail(r) {
-  let personalItems = [], secondItems = [];
-  try { personalItems = JSON.parse(r.personalItemsJson || '[]'); } catch (e) {}
-  try { secondItems = JSON.parse(r.secondItemsJson || '[]'); } catch (e) {}
-  return `<div class="detail-grid">
-    <div>
-      <h4>พฤติกรรมส่วนบุคคล (${r.personalTotal})</h4>
-      <ul>${personalItems.map(it => `<li>${escapeHtml(it.name)}: ${it.score}/${it.max}</li>`).join('')}</ul>
-    </div>
-    <div>
-      <h4>ส่วนที่สอง (${r.secondTotal})</h4>
-      <ul>${secondItems.map(it => `<li>${escapeHtml(it.name)}: ${it.score}/${it.max}</li>`).join('')}</ul>
-    </div>
-    <div style="grid-column:1/-1;">
-      <h4>ผู้ประเมิน / หมายเหตุ</h4>
-      <div>ผู้ประเมิน: ${escapeHtml(r.evaluatorName)}</div>
-      ${r.decisionReason ? `<div>รายละเอียด: ${escapeHtml(r.decisionReason)}</div>` : ''}
-      ${r.decisionEffectiveDate ? `<div>มีผลตั้งแต่: ${escapeHtml(r.decisionEffectiveDate)}</div>` : ''}
-      ${r.suggestion ? `<div>ข้อเสนอแนะ: ${escapeHtml(r.suggestion)}</div>` : ''}
-    </div>
-  </div>`;
+  if (!r.evaluatorScores || !r.evaluatorScores.length) {
+    return '<div class="empty">ยังไม่มีผู้ประเมินส่งแบบประเมิน</div>';
+  }
+  const blocks = r.evaluatorScores.map(ev => {
+    let personalItems = [], secondItems = [];
+    try { personalItems = JSON.parse(ev.personalItemsJson || '[]'); } catch (e) {}
+    try { secondItems = JSON.parse(ev.secondItemsJson || '[]'); } catch (e) {}
+    return `
+      <div class="evaluator-block">
+        <h4>${escapeHtml(ev.evaluatorName)} — ${ev.totalScore}/100 (${escapeHtml(ev.decision)})</h4>
+        <div class="meta">ส่งเมื่อ ${ev.submittedAt ? new Date(ev.submittedAt).toLocaleString('th-TH') : '-'}</div>
+        <ul>${personalItems.map(it => `<li>${escapeHtml(it.name)}: ${it.score}/${it.max}</li>`).join('')}</ul>
+        <ul>${secondItems.map(it => `<li>${escapeHtml(it.name)}: ${it.score}/${it.max}</li>`).join('')}</ul>
+        ${ev.decisionReason ? `<div class="meta">รายละเอียด: ${escapeHtml(ev.decisionReason)}</div>` : ''}
+        ${ev.decisionEffectiveDate ? `<div class="meta">มีผลตั้งแต่: ${escapeHtml(ev.decisionEffectiveDate)}</div>` : ''}
+        ${ev.suggestion ? `<div class="meta">ข้อเสนอแนะ: ${escapeHtml(ev.suggestion)}</div>` : ''}
+      </div>
+    `;
+  }).join('');
+  return `${blocks}<button type="button" class="print-btn" onclick="printReport(event, '${r.id}')">พิมพ์ / บันทึกเป็น PDF</button>`;
 }
 
 function toggleDetail(i) {
@@ -194,28 +203,65 @@ function toggleDetail(i) {
   el.style.display = el.style.display === 'none' ? 'table-row' : 'none';
 }
 
+function printReport(e, requestId) {
+  e.stopPropagation();
+  const r = allRows.find(x => x.id === requestId);
+  if (!r) return;
+  const w = window.open('', '_blank');
+  const formTypeLabel = { vet: 'นายสัตวแพทย์', staff: 'บุคลากรทั่วไป' };
+  const rows = (r.evaluatorScores || []).map(ev => `
+    <tr><td>${escapeHtml(ev.evaluatorName)}</td><td style="text-align:center;">${ev.totalScore}</td><td>${escapeHtml(ev.decision)}</td></tr>
+  `).join('');
+  w.document.write(`
+    <html><head><meta charset="UTF-8"><title>สรุปผลประเมิน - ${escapeHtml(r.evaluateeName)}</title>
+    <style>
+      body { font-family: "Sarabun", sans-serif; padding: 40px; color: #2c2c2a; }
+      h1 { font-size: 18px; text-align: center; }
+      table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+      th, td { border: 1px solid #999; padding: 8px; }
+      .info div { margin-bottom: 4px; }
+      .sign { margin-top: 60px; }
+      .sign div { margin-bottom: 40px; }
+    </style></head><body>
+    <h1>สรุปผลการประเมินทดลองปฏิบัติงาน<br>โรงพยาบาลสัตว์ มหาวิทยาลัยสงขลานครินทร์</h1>
+    <div class="info">
+      <div><b>ชื่อผู้รับการประเมิน:</b> ${escapeHtml(r.evaluateeName)}</div>
+      <div><b>ตำแหน่ง:</b> ${escapeHtml(r.position)} (${formTypeLabel[r.formType] || r.formType})</div>
+      <div><b>รอบการประเมิน:</b> ครั้งที่ ${r.round} (${r.periodMonths} เดือน)</div>
+      <div><b>คะแนนเฉลี่ยรวม:</b> ${r.avgTotal != null ? r.avgTotal : '-'} / 100 (${escapeHtml(r.level || '-')})</div>
+    </div>
+    <table><thead><tr><th>ผู้ประเมิน</th><th>คะแนนรวม</th><th>ผลสรุป</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="sign">
+      ${(r.evaluatorScores || []).map(() => '<div>ลงชื่อ .............................................. กรรมการ<br>(...........................................)</div>').join('')}
+    </div>
+    <script>window.print();<\/script>
+    </body></html>
+  `);
+  w.document.close();
+}
+
 function applyFilters() {
   const name = document.getElementById('searchName').value.trim().toLowerCase();
   const type = document.getElementById('filterType').value;
-  const decision = document.getElementById('filterDecision').value;
-  const filtered = allEvals.filter(r => {
+  const status = document.getElementById('filterStatus').value;
+  const filtered = allRows.filter(r => {
     if (name && !r.evaluateeName.toLowerCase().includes(name)) return false;
     if (type && r.formType !== type) return false;
-    if (decision && r.decision !== decision) return false;
+    if (status && r.status !== status) return false;
     return true;
   });
   renderTable(filtered);
 }
 
-['searchName', 'filterType', 'filterDecision'].forEach(id => {
+['searchName', 'filterType', 'filterStatus'].forEach(id => {
   document.getElementById(id).addEventListener('input', applyFilters);
 });
 
 async function load() {
   try {
-    allEvals = await api('listEvaluations', {});
-    renderStats(allEvals);
-    renderTable(allEvals);
+    allRows = await api('listEvaluations', {});
+    renderStats(allRows);
+    renderTable(allRows);
   } catch (err) {
     document.getElementById('tableArea').innerHTML = `<div class="empty">โหลดข้อมูลไม่สำเร็จ: ${escapeHtml(err.message)}</div>`;
   }
