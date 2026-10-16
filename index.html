@@ -3,175 +3,367 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ระบบประเมินทดลองงาน - สร้างรายการประเมิน</title>
+<title>สร้างรายการประเมิน | ระบบประเมินทดลองงาน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --primary: #0f6e56;
-    --primary-dark: #085041;
-    --border: #d9d9d3;
-    --bg: #f7f6f2;
-    --card: #ffffff;
-    --text: #2c2c2a;
-    --text-muted: #6b6a64;
-    --danger: #a32d2d;
-    --warn: #854f0b;
-  }
-  * { box-sizing: border-box; }
-  body {
-    font-family: "Segoe UI", "Sarabun", sans-serif;
-    background: var(--bg); color: var(--text); margin: 0; padding: 24px 16px 60px;
-  }
-  .wrap { max-width: 960px; margin: 0 auto; }
-  header { margin-bottom: 24px; }
-  h1 { font-size: 22px; margin: 0 0 4px; }
-  .sub { color: var(--text-muted); font-size: 14px; }
-  nav { margin-top: 12px; }
-  nav a {
-    display: inline-block; margin-right: 10px; padding: 8px 16px; border-radius: 8px;
-    background: var(--card); border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 14px;
-  }
-  nav a.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
-  .card h2 { font-size: 16px; margin: 0 0 4px; }
-  .card .card-sub { font-size: 13px; color: var(--text-muted); margin: 0 0 16px; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .full { grid-column: 1 / -1; }
-  label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 4px; }
-  input, select { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; font-family: inherit; background: #fff; color: var(--text); }
-  input[readonly] { background: #f4f3ef; color: var(--text-muted); }
-  .formtype-row { display: flex; gap: 10px; }
-  .formtype-row label.pick { flex: 1; display: flex; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: 8px; padding: 10px; cursor: pointer; font-size: 14px; color: var(--text); }
-  .formtype-row input[type=radio] { width: auto; }
-  .formtype-row label.pick:has(input:checked) { border-color: var(--primary); background: #e1f5ee; }
-  .autocomplete { position: relative; }
-  .ac-list { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid var(--border); border-radius: 8px; max-height: 220px; overflow-y: auto; z-index: 20; display: none; box-shadow: 0 4px 12px rgba(0,0,0,.08); }
-  .ac-list.show { display: block; }
-  .ac-item { padding: 8px 12px; cursor: pointer; font-size: 13px; }
-  .ac-item:hover { background: #f4f3ef; }
-  .ac-item .ac-sub { color: var(--text-muted); font-size: 12px; }
-  .evaluator-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
-  .evaluator-row { display: flex; gap: 8px; align-items: center; background: #f7f6f2; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
-  .evaluator-row .name { flex: 0 0 auto; min-width: 160px; font-size: 13px; }
-  .evaluator-row input[type=email] { flex: 1; font-size: 13px; padding: 6px 8px; }
-  .evaluator-row button { padding: 6px 10px; font-size: 12px; }
-  .checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-top: 10px; }
-  .checkbox-row input { width: auto; }
-  button { background: var(--primary); color: #fff; border: none; padding: 11px 22px; border-radius: 8px; font-size: 14px; cursor: pointer; font-family: inherit; }
-  button:hover { background: var(--primary-dark); }
-  button.secondary { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
-  button.tiny { padding: 5px 10px; font-size: 12px; }
-  .result { display: none; margin-top: 16px; padding: 14px; border-radius: 8px; background: #e1f5ee; border: 1px solid #9fe1cb; }
-  .result.show { display: block; }
-  .link-row { display: flex; gap: 8px; margin-top: 6px; }
-  .link-row input { flex: 1; font-size: 12px; background: #fff; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
-  th { color: var(--text-muted); font-weight: 500; }
-  .badge { padding: 2px 10px; border-radius: 20px; font-size: 12px; white-space: nowrap; }
-  .badge.pending { background: #faeeda; color: var(--warn); }
-  .badge.partial { background: #e6f1fb; color: #0c447c; }
-  .badge.done { background: #eaf3de; color: #27500a; }
-  .empty { color: var(--text-muted); font-size: 14px; padding: 20px 0; text-align: center; }
-  .due-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-top: 1px solid var(--border); }
-  .due-row:first-child { border-top: none; }
-  .due-name { font-size: 14px; font-weight: 500; }
-  .due-meta { font-size: 12px; color: var(--text-muted); }
-  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--text); color: #fff; padding: 10px 18px; border-radius: 8px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; }
-  .toast.show { opacity: 1; }
+:root {
+  /* Palette (Classy Palette) */
+  --ink: #2C413E;      /* เขียวเข้ม: ปุ่มหลัก, เมนูที่เลือก, หัวข้อ */
+  --mint: #7EB6AE;     /* มินต์: กราฟ, แถบความคืบหน้า, จุดเน้น */
+  --sage: #637C78;     /* เขียวเทา: ไอคอน, ข้อความรอง */
+  --navy: #333D51;     /* น้ำเงินเข้ม: ข้อความเนื้อหา */
+  --slate: #626D82;    /* เทาน้ำเงิน: ป้ายกำกับ */
+
+  --bg: #EDF4F2;
+  --surface: #FFFFFF;
+  --line: #DDE8E5;
+  --field: #CBDAD6;
+  --mint-soft: #E1EFEC;
+  --mint-wash: #F4F9F8;
+
+  --ok-bg: #DDEFE9;   --ok-fg: #1F5E4B;
+  --warn-bg: #FAEFD6; --warn-fg: #7F5410;
+  --bad-bg: #F9E2DF;  --bad-fg: #9A3B33;
+  --info-bg: #E3E8F1; --info-fg: #333D51;
+  --idle-bg: #ECEFF3; --idle-fg: #626D82;
+
+  --coral: #E0766B;
+  --amber: #E9B949;
+
+  --r-card: 20px;
+  --r-tile: 14px;
+  --r-field: 12px;
+  --shadow: 0 1px 2px rgba(44, 65, 62, .05), 0 10px 28px rgba(44, 65, 62, .07);
+
+  --font-body: "Sarabun", "Tahoma", "Segoe UI", sans-serif;
+  --font-head: "Prompt", "Sarabun", "Tahoma", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--navy);
+  font: 400 15px/1.65 var(--font-body);
+}
+h1, h2, h3, h4 { font-family: var(--font-head); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* ---------- โครงหน้า: แถบไอคอนซ้าย + เนื้อหา ---------- */
+.app { display: grid; grid-template-columns: 92px minmax(0, 1fr); min-height: 100vh; }
+.rail {
+  position: sticky; top: 0; height: 100vh;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 22px 0;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+.rail .logo {
+  width: 46px; height: 46px; margin-bottom: 18px;
+  display: grid; place-items: center;
+  border-radius: 15px; background: var(--mint-soft); color: var(--ink);
+}
+.rail .logo svg { width: 26px; height: 26px; }
+.rail a {
+  width: 72px; padding: 10px 0 9px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  border-radius: 16px;
+  color: var(--slate); text-decoration: none;
+  font-size: 12px; line-height: 1.3;
+}
+.rail a svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.rail a:hover { background: var(--mint-soft); color: var(--ink); }
+.rail a.active { background: var(--ink); color: #fff; }
+
+.main { width: 100%; max-width: 1280px; padding: 26px 34px 64px; }
+.topbar { display: flex; align-items: center; gap: 18px; margin-bottom: 24px; flex-wrap: wrap; }
+.topbar h1 { margin: 0; font: 600 25px/1.3 var(--font-head); }
+.topbar .sub { color: var(--slate); font-size: 13.5px; }
+.topbar .spacer { flex: 1; }
+.searchpill {
+  position: relative; width: min(340px, 100%);
+}
+.searchpill svg {
+  position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+  width: 19px; height: 19px; fill: none; stroke: var(--sage); stroke-width: 1.9; stroke-linecap: round;
+}
+.searchpill input { padding-left: 42px; border-radius: 999px; background: var(--surface); }
+
+/* ---------- การ์ดและตารางจัดวาง ---------- */
+.card {
+  background: var(--surface);
+  border-radius: var(--r-card);
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+}
+.card h2 { margin: 0 0 4px; font: 600 17px/1.4 var(--font-head); }
+.card .card-sub { margin: 0 0 16px; color: var(--slate); font-size: 13.5px; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.card-head h2 { margin: 0; }
+
+.grid-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+.grid-stats.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-main { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.grid-charts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px; margin-bottom: 20px; align-items: stretch; }
+.stack { margin-top: 20px; }
+
+.stat { display: flex; align-items: center; gap: 14px; padding: 18px 20px; background: var(--surface); border-radius: var(--r-card); box-shadow: var(--shadow); }
+.stat .ico { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: var(--r-tile); background: var(--mint-soft); color: var(--ink); }
+.stat .ico svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.stat .label { color: var(--slate); font-size: 13.5px; line-height: 1.3; }
+.stat .num { font: 600 28px/1.25 var(--font-head); color: var(--ink); }
+.stat .num small { font: 400 14px var(--font-body); color: var(--slate); margin-left: 3px; }
+
+/* ---------- ฟอร์ม ---------- */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.full { grid-column: 1 / -1; }
+label { display: block; margin-bottom: 5px; color: var(--slate); font-size: 13.5px; }
+input, select, textarea {
+  width: 100%; min-height: 44px; padding: 9px 13px;
+  border: 1px solid var(--field); border-radius: var(--r-field);
+  background: #fff; color: var(--navy);
+  font: inherit;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--mint); outline-offset: 0; border-color: var(--ink); }
+input[readonly] { background: var(--mint-wash); color: var(--sage); }
+input[type=radio], input[type=checkbox] { width: auto; min-height: 0; accent-color: var(--ink); }
+textarea { min-height: 76px; resize: vertical; }
+::placeholder { color: #8E9AA6; }
+
+.formtype-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.formtype-row label.pick {
+  flex: 1 1 220px; display: flex; align-items: center; gap: 10px; margin: 0;
+  padding: 12px 14px; cursor: pointer;
+  border: 1px solid var(--field); border-radius: var(--r-tile);
+  color: var(--navy); font-size: 14.5px;
+}
+.formtype-row label.pick:has(input:checked) { border-color: var(--ink); background: var(--mint-soft); box-shadow: inset 0 0 0 1px var(--ink); }
+
+.checkbox-row { display: flex; align-items: center; gap: 10px; }
+.checkbox-row label { margin: 0; color: var(--navy); font-size: 14px; }
+
+button {
+  min-height: 44px; padding: 10px 22px; cursor: pointer;
+  border: 1px solid var(--ink); border-radius: var(--r-field);
+  background: var(--ink); color: #fff;
+  font: 500 14.5px/1.3 var(--font-head);
+}
+button:hover { background: #1F302D; border-color: #1F302D; }
+button:disabled { opacity: .55; cursor: default; }
+button.secondary { background: #fff; color: var(--ink); border-color: var(--field); }
+button.secondary:hover { background: var(--mint-soft); border-color: var(--mint); }
+button.tiny { min-height: 34px; padding: 6px 13px; border-radius: 10px; font-size: 13px; }
+
+/* ค้นหาแบบพิมพ์แล้วเลือก */
+.autocomplete { position: relative; }
+.ac-list {
+  display: none; position: absolute; z-index: 30; top: calc(100% - 2px); left: 0; right: 0;
+  max-height: 250px; overflow-y: auto;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--r-tile);
+  box-shadow: 0 14px 34px rgba(44, 65, 62, .14);
+}
+.ac-list.show { display: block; }
+.ac-item { padding: 9px 14px; cursor: pointer; font-size: 14.5px; }
+.ac-item:hover { background: var(--mint-wash); }
+.ac-item .ac-sub { color: var(--slate); font-size: 12.5px; }
+
+.evaluator-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.evaluator-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 14px; background: var(--mint-wash); border-radius: var(--r-tile); }
+.evaluator-row .name { flex: 0 1 230px; min-width: 120px; font-size: 14px; color: var(--ink); font-weight: 500; }
+.evaluator-row input[type=email] { flex: 1; min-height: 38px; font-size: 14px; }
+
+/* ผลหลังสร้างรายการ */
+.result { display: none; margin-top: 20px; padding: 16px 18px; border-radius: var(--r-tile); background: var(--mint-soft); }
+.result.show { display: block; }
+.result .note { margin-top: 8px; color: var(--slate); font-size: 12.5px; }
+.link-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.link-row input { flex: 1 1 280px; min-height: 38px; font-size: 13px; background: #fff; }
+.link-meta { margin: 4px 0 10px 2px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--slate); }
+
+/* ---------- ตาราง ---------- */
+.table-wrap { overflow-x: auto; margin: 0 -8px; padding: 0 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 12px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { color: var(--slate); font-weight: 500; font-size: 13px; white-space: nowrap; }
+tr.row { cursor: pointer; }
+tr.row:hover td { background: var(--mint-wash); }
+tbody tr:last-child td { border-bottom: 0; }
+.score-cell { font-family: var(--font-head); font-weight: 500; color: var(--ink); white-space: nowrap; }
+.detail-row td { background: var(--mint-wash); }
+
+.badge { display: inline-block; padding: 2px 11px; border-radius: 999px; font-size: 12.5px; line-height: 1.6; white-space: nowrap; }
+.badge.pending, .badge.warn, .badge.improve { background: var(--warn-bg); color: var(--warn-fg); }
+.badge.partial, .badge.mixed { background: var(--info-bg); color: var(--info-fg); }
+.badge.done, .badge.pass, .badge.ok { background: var(--ok-bg); color: var(--ok-fg); }
+.badge.fail, .badge.bad { background: var(--bad-bg); color: var(--bad-fg); }
+.badge.waiting, .badge.muted { background: var(--idle-bg); color: var(--idle-fg); }
+
+.empty { padding: 26px 8px; text-align: center; color: var(--slate); font-size: 14px; }
+
+/* รายการที่ครบกำหนด */
+.due-list { max-height: 640px; overflow-y: auto; margin: 0 -8px; padding: 0 8px; }
+.due-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); }
+.due-row:first-child { border-top: 0; }
+.due-row button { flex: none; white-space: nowrap; }
+.due-name { font-weight: 600; color: var(--ink); line-height: 1.4; }
+.due-meta { color: var(--slate); font-size: 13px; line-height: 1.45; }
+
+/* แถบความคืบหน้า */
+.bar { height: 9px; border-radius: 999px; background: #E3ECE9; overflow: hidden; }
+.bar > i { display: block; height: 100%; border-radius: 999px; background: var(--mint); }
+.bar.full > i { background: var(--ink); }
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  padding: 10px 20px; border-radius: 999px;
+  background: var(--ink); color: #fff; font-size: 14px;
+  opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.toast.show { opacity: 1; }
+
+/* ---------- จอแคบ ---------- */
+@media (max-width: 1100px) {
+  .grid-charts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-charts > :last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 960px) {
+  .grid-main { grid-template-columns: 1fr; }
+  .grid-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-stats.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .app { grid-template-columns: 1fr; }
+  .rail { position: static; height: auto; flex-direction: row; justify-content: flex-start; gap: 6px; padding: 10px 14px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .rail .logo { width: 40px; height: 40px; margin: 0 8px 0 0; }
+  .rail a { width: auto; flex-direction: row; gap: 8px; padding: 9px 14px; font-size: 14px; }
+  .rail a svg { width: 21px; height: 21px; }
+  .main { padding: 20px 14px 48px; }
+  .grid { grid-template-columns: 1fr; }
+  .grid-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .grid-stats.three, .grid-charts { grid-template-columns: 1fr; }
+  .stat { padding: 14px; gap: 10px; }
+  .stat .ico { width: 40px; height: 40px; }
+  .stat .num { font-size: 24px; }
+  .table-wrap table { min-width: 780px; }
+  .grid-charts > :last-child { grid-column: auto; }
+  .card { padding: 18px 16px; }
+  .evaluator-row { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
+
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>ระบบประเมินทดลองงาน</h1>
-    <div class="sub">โรงพยาบาลสัตว์ มหาวิทยาลัยสงขลานครินทร์ — หน้าผู้ดูแลระบบ</div>
-    <nav>
-      <a href="index.html" class="active">สร้างรายการประเมิน</a>
-      <a href="dashboard.html">แดชบอร์ดสรุปผล</a>
-    </nav>
-  </header>
-
-  <div class="card">
-    <h2>รายชื่อที่ครบกำหนดประเมิน</h2>
-    <p class="card-sub">คำนวณจากวันเริ่มงานใน Data VTH เทียบกับรอบที่เคยประเมินไปแล้ว</p>
-    <div id="dueArea"><div class="empty">กำลังโหลด...</div></div>
-  </div>
-
-  <div class="card">
-    <h2>สร้างรายการประเมินใหม่</h2>
-    <form id="createForm">
-      <div class="grid">
-        <div class="full autocomplete">
-          <label>ชื่อผู้รับการประเมิน (พิมพ์ค้นหาจาก Data VTH)</label>
-          <input type="text" id="evaluateeName" required autocomplete="off" placeholder="เช่น นรมน แก้วประดิษฐ์">
-          <div class="ac-list" id="staffAcList"></div>
-        </div>
-        <div>
-          <label>ตำแหน่ง</label>
-          <input type="text" id="position" required placeholder="เช่น ผู้ช่วยสัตวแพทย์">
-        </div>
-        <div>
-          <label>หน่วยงาน</label>
-          <input type="text" id="department" value="โรงพยาบาลสัตว์ มหาวิทยาลัยสงขลานครินทร์">
-        </div>
-        <div>
-          <label>วันที่จ้าง</label>
-          <input type="date" id="hireDate" required>
-        </div>
-        <div>
-          <label>ช่วงเวลาประเมิน</label>
-          <select id="periodMonths">
-            <option value="3">3 เดือน</option>
-            <option value="6">6 เดือน</option>
-            <option value="9">9 เดือน</option>
-          </select>
-        </div>
-        <div class="full">
-          <label>รอบการประเมิน</label>
-          <select id="round">
-            <option value="1">ครั้งที่ 1</option>
-            <option value="2">ครั้งที่ 2</option>
-            <option value="3">ครั้งที่ 3</option>
-          </select>
-        </div>
-        <div class="full">
-          <label>ประเภทแบบฟอร์ม</label>
-          <div class="formtype-row">
-            <label class="pick"><input type="radio" name="formType" value="vet" checked> นายสัตวแพทย์ (30 + 70 คะแนน)</label>
-            <label class="pick"><input type="radio" name="formType" value="staff"> บุคลากรทั่วไป (40 + 60 คะแนน)</label>
-          </div>
-        </div>
-        <div class="full autocomplete">
-          <label>เพิ่มผู้ประเมิน (ค้นหาจาก Data VTH / Data อาจารย์ — เลือกได้หลายคน)</label>
-          <input type="text" id="evaluatorSearch" autocomplete="off" placeholder="พิมพ์ชื่อผู้ประเมิน...">
-          <div class="ac-list" id="evaluatorAcList"></div>
-          <div class="evaluator-list" id="evaluatorList"></div>
-        </div>
-        <div class="full">
-          <div class="checkbox-row">
-            <input type="checkbox" id="sendEmail" checked>
-            <label style="margin:0;" for="sendEmail">ส่งอีเมลแจ้งลิงก์ให้ผู้ประเมินอัตโนมัติ (ต้องกรอกอีเมลของแต่ละคนด้านบน)</label>
-          </div>
-        </div>
+<div class="app">
+  <nav class="rail" aria-label="เมนูหลัก">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="5.2" cy="10.4" rx="2" ry="2.6"/><ellipse cx="9.5" cy="5.9" rx="2" ry="2.7"/><ellipse cx="14.5" cy="5.9" rx="2" ry="2.7"/><ellipse cx="18.8" cy="10.4" rx="2" ry="2.6"/><path d="M12 11c-3 0-6 3.6-6 6.3 0 2 1.6 3 3.2 3 1.2 0 1.9-.5 2.8-.5s1.6.5 2.8.5c1.6 0 3.2-1 3.2-3C18 14.6 15 11 12 11z"/></svg></div>
+    <a href="index.html" class="active" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></svg><span>สร้างรายการ</span></a>
+    <a href="dashboard.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>สรุปผล</span></a>
+  </nav>
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>สร้างรายการประเมิน</h1>
+        <div class="sub">ระบบประเมินทดลองงาน โรงพยาบาลสัตว์ มหาวิทยาลัยสงขลานครินทร์</div>
       </div>
-      <div style="margin-top:18px;">
-        <button type="submit">สร้างลิงก์ประเมิน</button>
-      </div>
-    </form>
-    <div class="result" id="result">
-      <div>สร้างรายการเรียบร้อย — ลิงก์เฉพาะของผู้ประเมินแต่ละคน (ลิงก์แบบย่อ)</div>
-      <div id="linkList"></div>
-      <div style="font-size:12px;color:var(--text-muted);margin-top:8px;">ตรวจสอบว่าอีเมลถูกส่งจริงได้ที่กล่อง "ส่งแล้ว" (Sent) ของ Gmail บัญชี kittiya.so@psu.ac.th ที่ใช้ deploy ระบบนี้</div>
     </div>
-  </div>
 
-  <div class="card">
-    <h2>รายการที่สร้างไว้</h2>
-    <div id="listArea"><div class="empty">กำลังโหลด...</div></div>
-  </div>
+    <div class="grid-stats three">
+      <div class="stat"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="18" r=".6"/></svg></div><div><div class="label">รายการที่สร้างไว้</div><div class="num" id="statTotal">–</div></div></div>
+      <div class="stat"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><div class="label">รอผู้ประเมินส่งแบบ</div><div class="num" id="statOpen">–</div></div></div>
+      <div class="stat"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></div><div><div class="label">ครบกำหนดประเมิน</div><div class="num" id="statDue">–</div></div></div>
+    </div>
+
+    <div class="grid-main">
+      <section class="card" id="createCard">
+        <h2>สร้างรายการประเมินใหม่</h2>
+        <p class="card-sub">เลือกผู้รับการประเมินและผู้ประเมิน ระบบจะสร้างลิงก์เฉพาะให้ผู้ประเมินแต่ละคน</p>
+        <form id="createForm">
+          <div class="grid">
+            <div class="full autocomplete">
+              <label for="evaluateeName">ชื่อผู้รับการประเมิน (พิมพ์ค้นหาจาก Data VTH)</label>
+              <input type="text" id="evaluateeName" required autocomplete="off" placeholder="เช่น นรมน แก้วประดิษฐ์">
+              <div class="ac-list" id="staffAcList"></div>
+            </div>
+            <div>
+              <label for="position">ตำแหน่ง</label>
+              <input type="text" id="position" required placeholder="เช่น ผู้ช่วยสัตวแพทย์">
+            </div>
+            <div>
+              <label for="department">หน่วยงาน</label>
+              <input type="text" id="department" value="โรงพยาบาลสัตว์ มหาวิทยาลัยสงขลานครินทร์">
+            </div>
+            <div>
+              <label for="hireDate">วันที่จ้าง</label>
+              <input type="date" id="hireDate" required>
+            </div>
+            <div>
+              <label for="periodMonths">ช่วงเวลาประเมิน</label>
+              <select id="periodMonths">
+                <option value="3">3 เดือน</option>
+                <option value="6">6 เดือน</option>
+                <option value="9">9 เดือน</option>
+              </select>
+            </div>
+            <div class="full">
+              <label for="round">รอบการประเมิน</label>
+              <select id="round">
+                <option value="1">ครั้งที่ 1</option>
+                <option value="2">ครั้งที่ 2</option>
+                <option value="3">ครั้งที่ 3</option>
+              </select>
+            </div>
+            <div class="full">
+              <label>ประเภทแบบฟอร์ม</label>
+              <div class="formtype-row">
+                <label class="pick"><input type="radio" name="formType" value="vet" checked> นายสัตวแพทย์ (30 + 70 คะแนน)</label>
+                <label class="pick"><input type="radio" name="formType" value="staff"> บุคลากรทั่วไป (40 + 60 คะแนน)</label>
+              </div>
+            </div>
+            <div class="full autocomplete">
+              <label for="evaluatorSearch">เพิ่มผู้ประเมิน (ค้นหาจาก Data VTH และ Data อาจารย์ เลือกได้หลายคน)</label>
+              <input type="text" id="evaluatorSearch" autocomplete="off" placeholder="พิมพ์ชื่อผู้ประเมิน...">
+              <div class="ac-list" id="evaluatorAcList"></div>
+              <div class="evaluator-list" id="evaluatorList"></div>
+            </div>
+            <div class="full">
+              <div class="checkbox-row">
+                <input type="checkbox" id="sendEmail" checked>
+                <label for="sendEmail">ส่งอีเมลแจ้งลิงก์ให้ผู้ประเมินอัตโนมัติ (ต้องกรอกอีเมลของแต่ละคนด้านบน)</label>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:20px;">
+            <button type="submit">สร้างลิงก์ประเมิน</button>
+          </div>
+        </form>
+        <div class="result" id="result">
+          <strong>สร้างรายการเรียบร้อย</strong> ส่งลิงก์แบบย่อด้านล่างให้ผู้ประเมินแต่ละคน
+          <div id="linkList"></div>
+          <div class="note">ตรวจสอบว่าอีเมลถูกส่งจริงได้ที่กล่อง "ส่งแล้ว" (Sent) ของ Gmail บัญชี kittiya.so@psu.ac.th ที่ใช้ deploy ระบบนี้</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>ครบกำหนดประเมิน</h2>
+        <p class="card-sub">คำนวณจากวันเริ่มงานใน Data VTH เทียบกับรอบที่เคยประเมินแล้ว</p>
+        <div class="due-list" id="dueArea"><div class="empty">กำลังโหลด...</div></div>
+      </section>
+    </div>
+
+    <section class="card stack">
+      <div class="card-head"><h2>รายการที่สร้างไว้</h2></div>
+      <div id="listArea"><div class="empty">กำลังโหลด...</div></div>
+    </section>
+  </main>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 // TODO: แก้เป็น URL ของ Web App ที่ deploy จาก Code.gs
@@ -289,18 +481,21 @@ async function loadDue() {
   const area = document.getElementById('dueArea');
   try {
     const rows = await api('listDueEvaluations', {});
-    if (!rows.length) { area.innerHTML = '<div class="empty">ไม่มีรายการที่ครบกำหนดในตอนนี้</div>'; return; }
+    document.getElementById('statDue').textContent = rows.length;
+    if (!rows.length) { area.innerHTML = '<div class="empty">ยังไม่มีใครครบกำหนดประเมิน</div>'; return; }
     area.innerHTML = rows.map(r => `
       <div class="due-row">
         <div>
-          <div class="due-name">${escapeHtml(r.evaluateeName)} — ${escapeHtml(r.position)}</div>
-          <div class="due-meta">ครบกำหนดรอบที่ ${r.round} (${r.monthsSinceHire} เดือนหลังเริ่มงาน) ${r.reason ? '· ' + escapeHtml(r.reason) : ''}</div>
+          <div class="due-name">${escapeHtml(r.evaluateeName)}</div>
+          <div class="due-meta">${escapeHtml(r.position)}</div>
+          <div class="due-meta">ครบกำหนดรอบที่ ${r.round}, เริ่มงานมาแล้ว ${r.monthsSinceHire} เดือน${r.reason ? ' (' + escapeHtml(r.reason) + ')' : ''}</div>
         </div>
         <button type="button" class="secondary tiny" onclick='fillFromDue(${JSON.stringify(r).replace(/'/g, "&apos;")})'>สร้างรายการนี้</button>
       </div>
     `).join('');
   } catch (err) {
-    area.innerHTML = `<div class="empty">โหลดไม่สำเร็จ: ${escapeHtml(err.message)}</div>`;
+    document.getElementById('statDue').textContent = '–';
+    area.innerHTML = `<div class="empty">โหลดรายชื่อไม่สำเร็จ: ${escapeHtml(err.message)}</div>`;
   }
 }
 
@@ -311,7 +506,8 @@ function fillFromDue(r) {
   document.getElementById('periodMonths').value = String(r.periodMonths);
   document.getElementById('round').value = String(r.round);
   document.querySelector(`input[name=formType][value=${r.formType}]`).checked = true;
-  window.scrollTo({ top: document.getElementById('createForm').offsetTop - 20, behavior: 'smooth' });
+  const top = window.scrollY + document.getElementById('createCard').getBoundingClientRect().top - 24;
+  window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 
 // ---- สร้างรายการ ----
@@ -340,13 +536,12 @@ document.getElementById('createForm').addEventListener('submit', async (e) => {
     };
     const data = await api('createRequest', payload);
     const linkListEl = document.getElementById('linkList');
-    const emailStatusLabel = { sent: '✅ ส่งอีเมลสำเร็จ', failed: '⚠️ ส่งอีเมลไม่สำเร็จ', no_email: 'ไม่ได้ส่ง (ไม่มีอีเมล)', not_sent: 'ไม่ได้ส่ง (ปิดตัวเลือก)' };
     linkListEl.innerHTML = data.links.map(l => `
       <div class="link-row">
-        <input type="text" readonly value="${escapeHtml(l.evaluatorName)}: ${l.url}">
+        <input type="text" readonly value="${escapeHtml(l.evaluatorName)}: ${l.url}" aria-label="ลิงก์ของ ${escapeHtml(l.evaluatorName)}">
         <button type="button" class="secondary tiny" onclick="copyText(this.previousElementSibling.value)">คัดลอก</button>
       </div>
-      <div style="font-size:12px;color:var(--text-muted);margin:-2px 0 8px 2px;">${emailStatusLabel[l.emailStatus] || l.emailStatus}${l.evaluatorEmail ? ' · ' + escapeHtml(l.evaluatorEmail) : ''}</div>
+      <div class="link-meta">${emailBadge(l.emailStatus)}${l.evaluatorEmail ? '<span>' + escapeHtml(l.evaluatorEmail) + '</span>' : ''}</div>
     `).join('');
     document.getElementById('result').classList.add('show');
     e.target.reset();
@@ -362,6 +557,17 @@ document.getElementById('createForm').addEventListener('submit', async (e) => {
   }
 });
 
+function emailBadge(status) {
+  const map = {
+    sent: ['ok', 'ส่งอีเมลแล้ว'],
+    failed: ['bad', 'ส่งอีเมลไม่สำเร็จ'],
+    no_email: ['muted', 'ไม่ได้ส่ง (ไม่มีอีเมล)'],
+    not_sent: ['muted', 'ไม่ได้ส่ง (ปิดตัวเลือก)']
+  };
+  const m = map[status] || ['muted', status];
+  return `<span class="badge ${m[0]}">${m[1]}</span>`;
+}
+
 function copyText(text) {
   navigator.clipboard.writeText(text).then(() => showToast('คัดลอกแล้ว'));
 }
@@ -375,8 +581,9 @@ async function loadList() {
     if (!rows.length) { area.innerHTML = '<div class="empty">ยังไม่มีรายการประเมิน</div>'; return; }
     const formTypeLabel = { vet: 'สัตวแพทย์', staff: 'บุคลากรทั่วไป' };
     const statusLabel = { pending: 'รอผู้ประเมิน', partial: 'ประเมินบางส่วน', done: 'ประเมินครบแล้ว' };
-    const emailStatusLabel = { sent: '✅ ส่งแล้ว', failed: '⚠️ ส่งไม่สำเร็จ', no_email: 'ไม่มีอีเมล', not_sent: 'ไม่ได้ส่ง' };
-    area.innerHTML = `<table>
+    document.getElementById('statTotal').textContent = rows.length;
+    document.getElementById('statOpen').textContent = rows.filter(r => r.status !== 'done').length;
+    area.innerHTML = `<div class="table-wrap"><table>
       <thead><tr><th>ชื่อ</th><th>ตำแหน่ง</th><th>ประเภท</th><th>รอบ</th><th>ผู้ประเมิน</th><th>อีเมล</th><th>สถานะ</th></tr></thead>
       <tbody>
         ${rows.map((r, i) => `
@@ -394,14 +601,16 @@ async function loadList() {
               <div class="link-row">
                 <input type="text" readonly value="${escapeHtml(ev.name)}${ev.email ? ' (' + escapeHtml(ev.email) + ')' : ''}: ${ev.url || ''}">
                 <button type="button" class="secondary tiny" onclick="copyText('${(ev.url || '').replace(/'/g, "\\'")}')">คัดลอก</button>
-                <span style="font-size:12px;color:var(--text-muted);white-space:nowrap;">${ev.status === 'done' ? '✅ ส่งแบบประเมินแล้ว' : '⏳ ยังไม่ส่ง'} · ${emailStatusLabel[ev.emailStatus] || ev.emailStatus}</span>
+                <span class="badge ${ev.status === 'done' ? 'done' : 'pending'}">${ev.status === 'done' ? 'ส่งแบบประเมินแล้ว' : 'ยังไม่ส่งแบบประเมิน'}</span>${emailBadge(ev.emailStatus)}
               </div>
             `).join('')}
           </td></tr>
         `).join('')}
       </tbody>
-    </table>`;
+    </table></div>`;
   } catch (err) {
+    document.getElementById('statTotal').textContent = '–';
+    document.getElementById('statOpen').textContent = '–';
     area.innerHTML = `<div class="empty">โหลดรายการไม่สำเร็จ: ${escapeHtml(err.message)}</div>`;
   }
 }
