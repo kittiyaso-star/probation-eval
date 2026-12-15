@@ -10,39 +10,39 @@
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --ink: #1E2747;        /* หัวข้อ */
+  --ink: #14284A;        /* หัวข้อ */
   --text: #3A4366;       /* เนื้อหา */
-  --muted: #6B7499;      /* ข้อความรอง */
-  --primary: #3D5AF1;    /* ปุ่มหลัก, เมนูที่เลือก */
-  --primary-dark: #3148D2;
-  --primary-wash: #EAEEFF;
+  --muted: #667A93;      /* ข้อความรอง */
+  --primary: #1F5A94;    /* ปุ่มหลัก, เมนูที่เลือก */
+  --primary-dark: #174A7E;
+  --primary-wash: #E6EFF8;
 
-  --side-1: #1C2760;
-  --side-2: #141C49;
-  --side-text: #B3BCE8;
+  --side-1: #143C6D;
+  --side-2: #0D2A4D;
+  --side-text: #B9CDE3;
 
-  --bg: #F3F5FC;
+  --bg: #F2F6FA;
   --surface: #FFFFFF;
-  --line: #E7EAF6;
-  --field: #D3D9EE;
-  --lane: #E9EDFA;
+  --line: #E2E9F1;
+  --field: #CDD8E5;
+  --lane: #E4ECF4;
 
   --ok: #2FB985;     --ok-bg: #DDF5EA;    --ok-fg: #16724F;
   --warn: #FFB02E;   --warn-bg: #FFF1CC;  --warn-fg: #7A5200;
   --bad: #E8554E;    --bad-bg: #FDE4E1;   --bad-fg: #B03A33;
-  --violet: #6D4FE6; --violet-bg: #ECE6FF; --violet-fg: #553BBD;
-  --info-bg: #E4EAFF; --info-fg: #2B47C9;
-  --idle-bg: #EEF0F8; --idle-fg: #566082;
+  --violet: #2A8FC4; --violet-bg: #DDEEF8; --violet-fg: #553BBD;
+  --info-bg: #DCE9F5; --info-fg: #2B47C9;
+  --idle-bg: #EDF2F7; --idle-fg: #566082;
 
-  --g-violet: linear-gradient(135deg, #7658EE, #5F40DB);
-  --g-blue:   linear-gradient(135deg, #4B6BF4, #3553E6);
+  --g-violet: linear-gradient(135deg, #2DAAE1, #2A8FC4);
+  --g-blue:   linear-gradient(135deg, #2F76B0, #1F5A94);
   --g-amber:  linear-gradient(135deg, #FFCF66, #FFB02E);
-  --g-pink:   linear-gradient(135deg, #D44792, #BC3380);
+  --g-pink:   linear-gradient(135deg, #5B8DB8, #46759E);
 
   --r-card: 20px;
   --r-tile: 14px;
   --r-field: 12px;
-  --shadow: 0 1px 2px rgba(30, 39, 71, .05), 0 12px 30px rgba(52, 72, 160, .08);
+  --shadow: 0 1px 2px rgba(20, 40, 74, .05), 0 12px 30px rgba(20, 60, 109, .08);
 
   --font-body: "Sarabun", "Tahoma", "Segoe UI", sans-serif;
   --font-head: "Prompt", "Sarabun", "Tahoma", sans-serif;
@@ -53,7 +53,7 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   color: var(--text);
-  background: radial-gradient(1100px 460px at 88% -8%, #DDE5FF 0%, rgba(221, 229, 255, 0) 62%), var(--bg);
+  background: radial-gradient(1100px 460px at 88% -8%, #DCE9F5 0%, rgba(220, 233, 245, 0) 62%), var(--bg);
   background-attachment: fixed;
   font: 400 15px/1.65 var(--font-body);
 }
@@ -73,13 +73,13 @@ h1, h2, h3, h4 { font-family: var(--font-head); color: var(--ink); }
 .brand .logo {
   flex: none; width: 44px; height: 44px; display: grid; place-items: center;
   border-radius: 14px; color: #fff;
-  background: linear-gradient(135deg, #5B7BFF, #8C6CF6);
-  box-shadow: 0 8px 20px rgba(91, 123, 255, .35);
+  background: linear-gradient(135deg, #4A90C9, #5BB9E8);
+  box-shadow: 0 8px 20px rgba(74, 144, 201, .35);
 }
 .brand .logo svg { width: 25px; height: 25px; }
 .brand b { display: block; color: #fff; font: 600 16px/1.3 var(--font-head); }
 .brand span { display: block; color: var(--side-text); font-size: 12.5px; line-height: 1.3; }
-.nav-label { padding: 0 12px 8px; color: #8590C8; font-size: 12px; letter-spacing: .02em; }
+.nav-label { padding: 0 12px 8px; color: #7E9CBD; font-size: 12px; letter-spacing: .02em; }
 .nav { display: grid; gap: 4px; }
 .nav a {
   display: flex; align-items: center; gap: 12px;
@@ -88,8 +88,8 @@ h1, h2, h3, h4 { font-family: var(--font-head); color: var(--ink); }
 }
 .nav a svg { flex: none; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .nav a:hover { background: rgba(255, 255, 255, .08); color: #fff; }
-.nav a.active { background: var(--primary); color: #fff; box-shadow: 0 8px 18px rgba(61, 90, 241, .4); }
-.side-foot { margin-top: auto; padding: 14px 12px 0; border-top: 1px solid rgba(255, 255, 255, .1); font-size: 12.5px; line-height: 1.5; color: #8590C8; }
+.nav a.active { background: var(--primary); color: #fff; box-shadow: 0 8px 18px rgba(31, 90, 148, .4); }
+.side-foot { margin-top: auto; padding: 14px 12px 0; border-top: 1px solid rgba(255, 255, 255, .1); font-size: 12.5px; line-height: 1.5; color: #7E9CBD; }
 
 .main { min-width: 0; width: 100%; max-width: 1320px; padding: 28px 36px 64px; }
 .topbar { display: flex; align-items: flex-end; gap: 18px; margin-bottom: 24px; flex-wrap: wrap; }
@@ -105,7 +105,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); color: var(--ink); }
   font: 500 14px/1.3 var(--font-head);
 }
 .tabs button:hover { background: var(--primary-wash); color: var(--primary); }
-.tabs button[aria-selected="true"] { background: var(--primary); color: #fff; box-shadow: 0 6px 14px rgba(61, 90, 241, .35); }
+.tabs button[aria-selected="true"] { background: var(--primary); color: #fff; box-shadow: 0 6px 14px rgba(31, 90, 148, .35); }
 
 /* ---------- การ์ด ---------- */
 .card { background: var(--surface); border-radius: var(--r-card); padding: 22px 24px; box-shadow: var(--shadow); }
@@ -133,14 +133,14 @@ h1, h2, h3, h4 { font-family: var(--font-head); color: var(--ink); }
 .stat-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .stat .label { font-size: 14px; font-weight: 500; line-height: 1.4; }
 .stat .ico { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: rgba(255, 255, 255, .22); }
-.stat.amber .ico { background: rgba(30, 39, 71, .1); }
+.stat.amber .ico { background: rgba(20, 40, 74, .1); }
 .stat .ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .stat .num { margin-top: 8px; font: 600 34px/1.15 var(--font-head); }
 .stat .num small { margin-left: 4px; font: 400 14px var(--font-body); opacity: .85; }
 .stat .foot { margin-top: 2px; font-size: 13px; opacity: .92; }
 .stat .strip { position: absolute; left: 0; right: 0; bottom: 0; height: 7px; background: rgba(255, 255, 255, .3); }
 .stat .strip i { display: block; height: 100%; background: rgba(255, 255, 255, .95); border-radius: 0 999px 999px 0; }
-.stat.amber .strip { background: rgba(30, 39, 71, .12); }
+.stat.amber .strip { background: rgba(20, 40, 74, .12); }
 .stat.amber .strip i { background: var(--ink); }
 
 /* ---------- ฟอร์ม ---------- */
@@ -152,11 +152,11 @@ input, select, textarea {
   border: 1px solid var(--field); border-radius: var(--r-field);
   background: #fff; color: var(--text); font: inherit;
 }
-input:focus, select:focus, textarea:focus { outline: 2px solid rgba(61, 90, 241, .35); outline-offset: 0; border-color: var(--primary); }
-input[readonly] { background: #F6F8FE; color: var(--muted); }
+input:focus, select:focus, textarea:focus { outline: 2px solid rgba(31, 90, 148, .35); outline-offset: 0; border-color: var(--primary); }
+input[readonly] { background: #F4F7FA; color: var(--muted); }
 input[type=radio], input[type=checkbox] { width: auto; min-height: 0; accent-color: var(--primary); }
 textarea { min-height: 76px; resize: vertical; }
-::placeholder { color: #8F98B8; }
+::placeholder { color: #8A9DB3; }
 
 .formtype-row { display: flex; gap: 12px; flex-wrap: wrap; }
 .formtype-row label.pick {
@@ -177,7 +177,7 @@ button {
 }
 button:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
 button:disabled { opacity: .55; cursor: default; }
-button.secondary { background: #fff; color: var(--primary); border-color: #CBD3F5; }
+button.secondary { background: #fff; color: var(--primary); border-color: #C3D3E6; }
 button.secondary:hover { background: var(--primary-wash); border-color: var(--primary); }
 button.tiny { min-height: 34px; padding: 6px 13px; border-radius: 10px; font-size: 13px; }
 
@@ -186,7 +186,7 @@ button.tiny { min-height: 34px; padding: 6px 13px; border-radius: 10px; font-siz
   display: none; position: absolute; z-index: 30; top: calc(100% - 2px); left: 0; right: 0;
   max-height: 250px; overflow-y: auto;
   background: #fff; border: 1px solid var(--line); border-radius: var(--r-tile);
-  box-shadow: 0 16px 36px rgba(30, 39, 71, .16);
+  box-shadow: 0 16px 36px rgba(20, 40, 74, .16);
 }
 .ac-list.show { display: block; }
 .ac-item { padding: 9px 14px; cursor: pointer; font-size: 14.5px; }
@@ -194,7 +194,7 @@ button.tiny { min-height: 34px; padding: 6px 13px; border-radius: 10px; font-siz
 .ac-item .ac-sub { color: var(--muted); font-size: 12.5px; }
 
 .evaluator-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-.evaluator-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 14px; background: #F5F7FE; border-radius: var(--r-tile); }
+.evaluator-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 14px; background: #F4F7FA; border-radius: var(--r-tile); }
 .evaluator-row .name { flex: 0 1 230px; min-width: 120px; color: var(--ink); font-size: 14px; font-weight: 500; }
 .evaluator-row input[type=email] { flex: 1; min-height: 38px; font-size: 14px; }
 
@@ -211,10 +211,10 @@ table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th, td { padding: 13px 12px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); }
 th { color: var(--muted); font-weight: 500; font-size: 13px; white-space: nowrap; }
 tr.row { cursor: pointer; }
-tr.row:hover td { background: #F7F9FE; }
+tr.row:hover td { background: #F5F8FB; }
 tbody tr:last-child td { border-bottom: 0; }
 .score-cell { font-family: var(--font-head); font-weight: 500; color: var(--ink); white-space: nowrap; }
-.detail-row td { background: #F7F9FE; }
+.detail-row td { background: #F5F8FB; }
 .cell-name { display: flex; align-items: center; gap: 11px; font-weight: 500; color: var(--ink); }
 
 .badge { display: inline-block; padding: 2px 11px; border-radius: 999px; font-size: 12.5px; line-height: 1.6; white-space: nowrap; }
@@ -237,22 +237,22 @@ tbody tr:last-child td { border-bottom: 0; }
 
 /* ป้ายชื่อย่อ (อักษรแรกของชื่อ) */
 .avatar { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; color: #fff; font: 600 15px/1 var(--font-head); }
-.avatar.c0 { background: #6D4FE6; }
-.avatar.c1 { background: #3D5AF1; }
-.avatar.c2 { background: #D44792; }
+.avatar.c0 { background: #2A8FC4; }
+.avatar.c1 { background: #1F5A94; }
+.avatar.c2 { background: #5B8DB8; }
 .avatar.c3 { background: #1F9E74; }
 .avatar.c4 { background: #D98A12; }
 
 /* แถบความคืบหน้าแบบแบ่งช่อง ช่องละ 1 ผู้ประเมิน */
 .seg { display: flex; gap: 4px; min-width: 56px; }
-.seg i { flex: 1; height: 8px; min-width: 10px; border-radius: 999px; background: #DCE1F2; }
+.seg i { flex: 1; height: 8px; min-width: 10px; border-radius: 999px; background: #D5DFEA; }
 .seg i.on { background: var(--ok); }
 .seg-wrap { display: flex; align-items: center; gap: 10px; }
 .seg-wrap .seg { flex: 1; }
 .seg-wrap span { flex: none; color: var(--muted); font-size: 12.5px; white-space: nowrap; }
 
-.bar { height: 9px; border-radius: 999px; background: #E3E8F8; overflow: hidden; }
-.bar > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #4B6BF4, #7658EE); }
+.bar { height: 9px; border-radius: 999px; background: #DFE7F0; overflow: hidden; }
+.bar > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2F76B0, #2DAAE1); }
 
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 10px 20px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s; }
 .toast.show { opacity: 1; }
@@ -305,15 +305,15 @@ tbody tr:last-child td { border-bottom: 0; }
   font: 500 14.5px/1.3 var(--font-head); text-decoration: none; white-space: nowrap;
 }
 .btn-link:hover { background: var(--primary-dark); }
-.btn-link.tiny { min-height: 34px; padding: 6px 13px; border-radius: 10px; font-size: 13px; background: #fff; color: var(--primary); border-color: #CBD3F5; }
+.btn-link.tiny { min-height: 34px; padding: 6px 13px; border-radius: 10px; font-size: 13px; background: #fff; color: var(--primary); border-color: #C3D3E6; }
 .btn-link.tiny:hover { background: var(--primary-wash); border-color: var(--primary); }
 button.danger { background: var(--bad); border-color: var(--bad); }
 button.danger:hover { background: #cf433c; border-color: #cf433c; }
 button.danger-text { color: var(--bad-fg); }
 
 /* กล่องโต้ตอบ */
-dialog { width: min(560px, calc(100vw - 28px)); border: 0; border-radius: var(--r-card); padding: 0; color: var(--text); box-shadow: 0 30px 80px rgba(20, 28, 73, .35); }
-dialog::backdrop { background: rgba(20, 28, 73, .5); }
+dialog { width: min(560px, calc(100vw - 28px)); border: 0; border-radius: var(--r-card); padding: 0; color: var(--text); box-shadow: 0 30px 80px rgba(13, 42, 77, .35); }
+dialog::backdrop { background: rgba(13, 42, 77, .5); }
 .dlg-form { padding: 24px; }
 .dlg-form h2 { margin: 0 0 16px; font: 600 18px/1.4 var(--font-head); }
 .dlg-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
@@ -336,9 +336,9 @@ dialog::backdrop { background: rgba(20, 28, 73, .5); }
 .banner { margin-bottom: 18px; padding: 12px 18px; border-radius: var(--r-tile); background: var(--info-bg); color: var(--info-fg); font-size: 14.5px; }
 
 /* หน้าเข้าสู่ระบบ */
-.login-body { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: linear-gradient(135deg, #2F49D6, #5F40DB 60%, #7658EE); background-attachment: fixed; }
-.login-card { width: min(420px, 100%); padding: 36px 32px 28px; border-radius: 24px; background: #fff; text-align: center; box-shadow: 0 30px 80px rgba(20, 28, 73, .35); }
-.login-card .logo { width: 60px; height: 60px; margin: 0 auto 16px; display: grid; place-items: center; border-radius: 18px; color: #fff; background: linear-gradient(135deg, #5B7BFF, #8C6CF6); }
+.login-body { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: linear-gradient(135deg, #1B4F86, #2A8FC4 60%, #2DAAE1); background-attachment: fixed; }
+.login-card { width: min(420px, 100%); padding: 36px 32px 28px; border-radius: 24px; background: #fff; text-align: center; box-shadow: 0 30px 80px rgba(13, 42, 77, .35); }
+.login-card .logo { width: 60px; height: 60px; margin: 0 auto 16px; display: grid; place-items: center; border-radius: 18px; color: #fff; background: linear-gradient(135deg, #4A90C9, #5BB9E8); }
 .login-card .logo svg { width: 34px; height: 34px; }
 .login-card h1 { margin: 0 0 4px; font: 600 23px/1.4 var(--font-head); }
 .login-card .sub { margin: 0 0 24px; color: var(--muted); font-size: 14px; }
@@ -371,14 +371,14 @@ table.people td { vertical-align: top; }
 .pd-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .pd-head b { color: var(--ink); font-size: 16px; }
 .pd-sum { display: grid; gap: 3px; justify-items: start; }
-.rs { padding: 16px; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(30, 39, 71, .05); }
+.rs { padding: 16px; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(20, 40, 74, .05); }
 .rs-head { display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap; margin-bottom: 12px; }
 .rs-head h4 { margin: 0; font: 600 16px var(--font-head); }
 .rs-head h4 small { color: var(--muted); font: 400 13px var(--font-body); }
 .rs-avg { font-size: 14px; color: var(--muted); } .rs-avg b { font: 600 22px var(--font-head); color: var(--ink); }
 .rs-head .seg-wrap { margin-left: auto; min-width: 150px; }
 .ev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
-.ev-card { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-tile); background: #FAFBFF; }
+.ev-card { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-tile); background: #F8FAFC; }
 .ev-card.pending { background: #fff; border-style: dashed; }
 .ev-top { display: flex; align-items: center; gap: 11px; }
 .ev-top strong { display: block; color: var(--ink); font-weight: 600; line-height: 1.35; }
@@ -433,7 +433,7 @@ table.people td { vertical-align: top; }
 .lane-head i { width: 10px; height: 10px; border-radius: 50%; }
 .lane-head .count { margin-left: auto; min-width: 28px; padding: 1px 9px; border-radius: 999px; background: #fff; text-align: center; font-size: 13px; }
 .lane .empty { padding: 22px 8px; font-size: 13.5px; }
-.kcard { margin-bottom: 12px; padding: 16px; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(30, 39, 71, .05), 0 6px 16px rgba(52, 72, 160, .07); }
+.kcard { margin-bottom: 12px; padding: 16px; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(20, 40, 74, .05), 0 6px 16px rgba(20, 60, 109, .07); }
 .kcard:last-child { margin-bottom: 0; }
 .kcard-top { display: flex; align-items: center; gap: 12px; }
 .kcard-top strong { display: block; color: var(--ink); font-weight: 600; line-height: 1.4; }
@@ -450,7 +450,7 @@ table.people td { vertical-align: top; }
 .kdetail[hidden] { display: none; }
 
 .filters { display: flex; gap: 10px; flex-wrap: wrap; }
-.evaluator-block { padding: 14px 16px; margin: 4px 0 10px; border-radius: var(--r-tile); background: #fff; box-shadow: 0 1px 2px rgba(30, 39, 71, .05); }
+.evaluator-block { padding: 14px 16px; margin: 4px 0 10px; border-radius: var(--r-tile); background: #fff; box-shadow: 0 1px 2px rgba(20, 40, 74, .05); }
 .evaluator-block h4 { margin: 0 0 4px; font: 600 14.5px/1.4 var(--font-head); }
 .evaluator-block ul { margin: 6px 0; padding-left: 20px; font-size: 13px; }
 .evaluator-block .meta { color: var(--muted); font-size: 13px; }
@@ -485,6 +485,7 @@ table.people td { vertical-align: top; }
     <div class="toolbar" id="toolbar">
       <div class="searchpill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input type="text" id="searchName" placeholder="ค้นหาชื่อผู้รับการประเมิน" aria-label="ค้นหาชื่อผู้รับการประเมิน"></div>
       <select id="filterType" aria-label="กรองตามประเภทฟอร์ม"><option value="">ทุกประเภทฟอร์ม</option><option value="vet">สัตวแพทย์</option><option value="staff">บุคลากรทั่วไป</option></select>
+      <select id="filterDept" aria-label="กรองตามสังกัด"><option value="">ทุกสังกัด</option><option>โรงพยาบาลสัตว์</option><option>ศูนย์ชันสูตรโรคสัตว์</option><option>สาขาวิชาสัตวแพทยศาสตร์</option><option>สำนักงานบริหารคณะ</option></select>
       <select id="filterSummary" aria-label="กรองตามสรุปผล"><option value="" id="summaryOpt">ทุกสรุปผล</option><option value="pass">ผ่านเกณฑ์</option><option value="next">รอประเมินรอบถัดไป</option><option value="fail">ไม่ผ่านเกณฑ์</option><option value="wait">อยู่ระหว่างประเมิน</option></select>
     </div>
 
@@ -675,6 +676,7 @@ function renderSidebar(active, me) {
     links.push(['admin', 'admin.html', 'users', 'ผู้ใช้งานและบันทึก']);
   } else if (me.role === 'executive') {
     links.push(['report', 'report.html', 'report', 'รายงานผู้บริหาร']);
+    links.push(['dash', 'dashboard.html', 'grid', 'ผลการประเมินของฉัน']);
   } else {
     links.push(['dash', 'dashboard.html', 'grid', 'ผลการประเมินของฉัน']);
   }
@@ -699,6 +701,20 @@ function renderDenied(me, message) {
 }
 
 // เรียกตอนเปิดหน้า: ต้องมีเซสชัน -> ตรวจสิทธิ์กับเซิร์ฟเวอร์ -> แสดงเมนู
+/* ===== สังกัด (4 สังกัด) ===== */
+const AFFIL_NAMES = ['โรงพยาบาลสัตว์', 'ศูนย์ชันสูตรโรคสัตว์', 'สาขาวิชาสัตวแพทยศาสตร์', 'สำนักงานบริหารคณะ'];
+function affilOf(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  if (AFFIL_NAMES.indexOf(s) >= 0) return s;
+  if (s.includes('ชันสูตร')) return AFFIL_NAMES[1];
+  if (s.includes('สำนักงาน') || s.includes('บริหาร')) return AFFIL_NAMES[3];
+  if (s.includes('โรงพยาบาล') || s.includes('รพส')) return AFFIL_NAMES[0];
+  if (s.includes('สาขา') || s.includes('สัตวแพทยศาสตร์')) return AFFIL_NAMES[2];
+  return s;
+}
+const AFFIL_OPTIONS = AFFIL_NAMES.map(n => `<option value="${n}">${n}</option>`).join('');
+
 async function initPage(opts) {
   opts = opts || {};
   if (!getSession()) { goLogin(); return new Promise(() => {}); }
@@ -736,7 +752,7 @@ const maxSecond = ft => (ft === 'vet' ? 70 : 60);
 function groupPeople(rows) {
   const map = new Map();
   rows.forEach(r => {
-    if (!map.has(r.evaluateeName)) map.set(r.evaluateeName, { name: r.evaluateeName, position: r.position, hireDate: r.hireDate, formType: r.formType, rounds: {}, latest: r.createdAt });
+    if (!map.has(r.evaluateeName)) map.set(r.evaluateeName, { name: r.evaluateeName, position: r.position, dept: affilOf(r.department), hireDate: r.hireDate, formType: r.formType, rounds: {}, latest: r.createdAt });
     const p = map.get(r.evaluateeName);
     p.rounds[r.round] = r;
     if (r.createdAt > p.latest) p.latest = r.createdAt;
@@ -813,7 +829,8 @@ function filteredPeople() {
   const q = document.getElementById('searchName').value.trim().toLowerCase();
   const type = document.getElementById('filterType').value;
   const grp = document.getElementById('filterSummary').value;
-  return people.filter(p => (!q || p.name.toLowerCase().includes(q)) && (!type || p.formType === type) && (!grp || summarize(p).group === grp));
+  const dept = document.getElementById('filterDept').value;
+  return people.filter(p => (!q || p.name.toLowerCase().includes(q)) && (!type || p.formType === type) && (!dept || p.dept === dept) && (!grp || summarize(p).group === grp));
 }
 
 function renderPeople() {
@@ -826,7 +843,7 @@ function renderPeople() {
       const s = summarize(p), open = expanded.has(p.name);
       return `
       <tr class="row" data-name="${escapeHtml(p.name)}" tabindex="0" aria-expanded="${open}">
-        <td><div class="cell-name">${avatarHtml(p.name)}<div><div>${escapeHtml(p.name)}</div><div class="sub-line">${escapeHtml(p.position)}, เริ่มงาน ${fmtDate(p.hireDate)}</div></div></div></td>
+        <td><div class="cell-name">${avatarHtml(p.name)}<div><div>${escapeHtml(p.name)}</div><div class="sub-line">${escapeHtml(p.position)}, เริ่มงาน ${fmtDate(p.hireDate)}</div>${p.dept ? `<div class="sub-line">${escapeHtml(p.dept)}</div>` : ''}</div></div></td>
         <td>${roundCell(p.rounds[1])}</td><td>${roundCell(p.rounds[2])}</td><td>${roundCell(p.rounds[3])}</td>
         <td><span class="badge ${s.cls}">${escapeHtml(s.title)}</span><div class="sub-line">${escapeHtml(s.sub)}</div></td>
       </tr>
@@ -896,8 +913,9 @@ function renderBoard() {
   const area = document.getElementById('boardArea');
   const q = document.getElementById('searchName').value.trim().toLowerCase();
   const type = document.getElementById('filterType').value;
-  const rows = DATA.rows.filter(r => (!q || r.evaluateeName.toLowerCase().includes(q)) && (!type || r.formType === type));
-  const lanes = [{ key: 'pending', title: 'รอผู้ประเมิน', color: '#FFB02E' }, { key: 'partial', title: 'ประเมินบางส่วน', color: '#3D5AF1' }, { key: 'done', title: 'ประเมินครบแล้ว', color: '#2FB985' }];
+  const dept = document.getElementById('filterDept').value;
+  const rows = DATA.rows.filter(r => (!q || r.evaluateeName.toLowerCase().includes(q)) && (!type || r.formType === type) && (!dept || affilOf(r.department) === dept));
+  const lanes = [{ key: 'pending', title: 'รอผู้ประเมิน', color: '#FFB02E' }, { key: 'partial', title: 'ประเมินบางส่วน', color: '#1F5A94' }, { key: 'done', title: 'ประเมินครบแล้ว', color: '#2FB985' }];
   const ft = { vet: 'ฟอร์มสัตวแพทย์', staff: 'ฟอร์มบุคลากรทั่วไป' };
   area.innerHTML = lanes.map(l => {
     const items = rows.filter(r => r.status === l.key);
@@ -919,7 +937,7 @@ function renderOverview() {
     { key: 'pass', label: 'ผ่านเกณฑ์', color: '#2FB985' },
     { key: 'next', label: 'รอประเมินรอบถัดไป', color: '#FFB02E' },
     { key: 'fail', label: 'ไม่ผ่านเกณฑ์', color: '#E8554E' },
-    { key: 'wait', label: 'อยู่ระหว่างประเมิน', color: '#6D4FE6' }
+    { key: 'wait', label: 'อยู่ระหว่างประเมิน', color: '#2A8FC4' }
   ];
   const sums = people.map(summarize);
   groups.forEach(g => g.count = sums.filter(s => s.group === g.key).length);
@@ -928,7 +946,7 @@ function renderOverview() {
   else {
     const R = 15.9155; let off = 0;
     const arcs = groups.filter(g => g.count).map(g => { const pct = g.count / people.length * 100; const a = `<circle cx="21" cy="21" r="${R}" fill="none" stroke="${g.color}" stroke-width="5.2" stroke-dasharray="${pct} ${100 - pct}" stroke-dashoffset="${-off}"></circle>`; off += pct; return a; }).join('');
-    dArea.innerHTML = `<div class="donut-wrap"><div class="donut" role="img" aria-label="ผลสรุป ${people.length} คน"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="${R}" fill="none" stroke="#E7EAF6" stroke-width="5.2"></circle>${arcs}</svg><div class="center"><b>${people.length}</b><span>คน</span></div></div>
+    dArea.innerHTML = `<div class="donut-wrap"><div class="donut" role="img" aria-label="ผลสรุป ${people.length} คน"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="${R}" fill="none" stroke="#E2E9F1" stroke-width="5.2"></circle>${arcs}</svg><div class="center"><b>${people.length}</b><span>คน</span></div></div>
       <ul class="legend">${groups.map(g => `<li><i style="background:${g.color}"></i>${g.label}<b>${g.count}</b></li>`).join('')}</ul></div>`;
   }
   const rArea = document.getElementById('roundsArea');
@@ -957,11 +975,11 @@ function printPerson(name) {
     .map(n => `<div class="sg">ลงชื่อ ........................................ กรรมการ<br>(${escapeHtml(n)})</div>`).join('');
   const w = window.open('', '_blank');
   w.document.write(`<html lang="th"><head><meta charset="UTF-8"><title>สรุปผลการประเมิน ${escapeHtml(p.name)}</title>
-    <style>body{font-family:"Sarabun","Tahoma",sans-serif;padding:36px;color:#1E2747;font-size:14px}h1{font-size:19px;text-align:center;margin:0 0 4px}.sub{text-align:center;color:#555;margin-bottom:18px}
-    h3{font-size:15px;margin:20px 0 6px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #999;padding:6px 8px;vertical-align:top;text-align:left}th{background:#eef1fb}.c{text-align:center;white-space:nowrap}
+    <style>body{font-family:"Sarabun","Tahoma",sans-serif;padding:36px;color:#14284A;font-size:14px}h1{font-size:19px;text-align:center;margin:0 0 4px}.sub{text-align:center;color:#555;margin-bottom:18px}
+    h3{font-size:15px;margin:20px 0 6px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #999;padding:6px 8px;vertical-align:top;text-align:left}th{background:#EDF2F7}.c{text-align:center;white-space:nowrap}
     .box{border:1px solid #333;padding:10px 14px;margin:14px 0;border-radius:6px}.sg{display:inline-block;width:46%;margin:36px 2% 0;text-align:center}</style></head><body>
     <h1>สรุปผลการประเมินทดลองปฏิบัติงาน</h1><div class="sub">โรงพยาบาลสัตว์ มหาวิทยาลัยสงขลานครินทร์</div>
-    <div><b>ผู้รับการประเมิน:</b> ${escapeHtml(p.name)}<br><b>ตำแหน่ง:</b> ${escapeHtml(p.position)}<br><b>วันที่เริ่มงาน:</b> ${fmtDate(p.hireDate)}</div>
+    <div><b>ผู้รับการประเมิน:</b> ${escapeHtml(p.name)}<br><b>ตำแหน่ง:</b> ${escapeHtml(p.position)}<br><b>สังกัด:</b> ${escapeHtml(p.dept || '-')}<br><b>วันที่เริ่มงาน:</b> ${fmtDate(p.hireDate)}</div>
     <div class="box"><b>สรุปผล:</b> ${escapeHtml(s.title)} ${escapeHtml(s.sub)}<br><small>เกณฑ์ผ่าน: คะแนนเฉลี่ยของกรรมการตั้งแต่ ${DATA.passScore} คะแนนขึ้นไป</small></div>
     ${rounds}<div>${sign}</div><script>window.onload=function(){window.print()}<\/script></body></html>`);
   w.document.close();
@@ -1005,11 +1023,11 @@ async function load() {
   }
 }
 
-['searchName', 'filterType', 'filterSummary'].forEach(id => document.getElementById(id).addEventListener('input', () => { renderPeople(); if (isAdmin()) renderBoard(); }));
+['searchName', 'filterType', 'filterDept', 'filterSummary'].forEach(id => document.getElementById(id).addEventListener('input', () => { renderPeople(); if (isAdmin()) renderBoard(); }));
 document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
 
 (async function () {
-  ME = await initPage({ roles: ['admin', 'committee'], active: 'dash' });
+  ME = await initPage({ roles: ['admin', 'committee', 'executive'], active: 'dash' });
   if (ME.role !== 'admin') {
     document.querySelector('.tabs').hidden = true;
     document.getElementById('pageTitle').textContent = 'ผลการประเมินของฉัน';
